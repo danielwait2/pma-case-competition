@@ -42,6 +42,7 @@ const Navigation = () => {
     { name: 'Home', path: '/' },
     { name: 'Events', path: '/events' },
     { name: 'Resources', path: '/resources', locked: !authLoading && !isPmaMember },
+    { name: 'Profile', path: '/profile' },
     { name: 'For Students', path: '/students' },
     { name: 'For Companies', path: '/companies' },
     { name: 'Team', path: '/team' },

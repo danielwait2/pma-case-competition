@@ -264,15 +264,27 @@ const ResourcesPage = () => {
   }, []);
 
   useEffect(() => {
+    if (authLoading || !isPmaMember) return;
+    const categoryParam = searchParams.get("category");
+    if (categoryParam && CATEGORIES.some((category) => category.id === categoryParam)) {
+      setSelectedCategory(categoryParam);
+      setSearchQuery("");
+    }
     const resourceParam = searchParams.get("resource");
     if (!resourceParam) return;
 
-    const matchedResource = CATEGORIES.flatMap((cat) => cat.resources).find((r) => r.title === resourceParam);
+    const matchedCategory = CATEGORIES.find((cat) => cat.resources.some((r) => r.title === resourceParam));
+    const matchedResource = matchedCategory?.resources.find((r) => r.title === resourceParam);
+    if (matchedCategory && matchedResource) {
+      setSelectedCategory(matchedCategory.id);
+      setSearchQuery("");
+      setFocusedResource(matchedResource.title);
+    }
     if (matchedResource?.isPaid) {
       setSelectedPaidResource({ title: matchedResource.title, url: matchedResource.url });
     }
     setSearchParams({});
-  }, [searchParams, setSearchParams]);
+  }, [searchParams, setSearchParams, authLoading, isPmaMember]);
 
   const trackResourceClick = async (resource: Resource, categoryId: string, e?: React.MouseEvent) => {
     if (resource.isPaid) {
@@ -392,7 +404,7 @@ const ResourcesPage = () => {
         </AnimatedSection>
 
         {!selectedCategory && !searchQuery && (
-          <ApmPlaybook onSelectCategory={setSelectedCategory} onOpenResource={openResourceByTitle} />
+          <ApmPlaybook key={searchParams.get("step") ?? "default"} initialStep={searchParams.get("step") ?? undefined} onSelectCategory={setSelectedCategory} onOpenResource={openResourceByTitle} />
         )}
 
         {!selectedCategory && !searchQuery && <PracticeInterviews />}

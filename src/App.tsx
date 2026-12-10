@@ -8,6 +8,8 @@ import { AuthProvider } from "./contexts/AuthContext";
 import HomePage from "./pages/HomePage";
 import TeamPage from "./pages/TeamPage";
 import ResourcesPage from "./pages/ResourcesPage";
+import ProfilePage from "./pages/ProfilePage";
+import PracticeInterviewPage from "./pages/PracticeInterviewPage";
 import EventsPage from "./pages/EventsPage";
 import ContactPage from "./pages/ContactPage";
 import StudentsPage from "./pages/StudentsPage";
@@ -60,15 +62,17 @@ const App = () => (
                 <Route path="/events" element={<EventsPage />} />
                 {/* Members-only: ResourcesPage gates itself on is_pma_member */}
                 <Route path="/resources" element={<ResourcesPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
                 <Route path="*" element={<NotFound />} />
               </Route>
 
               {/* Retired member portal pages redirect to /resources. */}
-              {["/dashboard", "/jobs", "/members", "/tracker", "/interviews", "/resumes", "/preferences", "/profile"].map((path) => (
+              {["/dashboard", "/jobs", "/members", "/tracker", "/interviews", "/resumes", "/preferences"].map((path) => (
                 <Route key={path} path={path} element={<Navigate to="/resources" replace />} />
               ))}
 
               <Route path="/game" element={<GamePage />} />
+              <Route path="/practice-interview" element={<PracticeInterviewPage />} />
             </Routes>
           </BrowserRouter>
         </TooltipProvider>
