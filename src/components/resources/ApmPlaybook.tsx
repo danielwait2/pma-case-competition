@@ -22,6 +22,7 @@ import {
 import { RESOURCE_CATEGORIES } from "@/lib/resources";
 
 interface ApmPlaybookProps {
+  initialStep?: string;
   onSelectCategory: (slug: string) => void;
   onOpenResource: (title: string) => void;
 }
@@ -243,8 +244,8 @@ const StepDetail = ({ stepId }: { stepId: string }) => {
   }
 };
 
-const ApmPlaybook = ({ onSelectCategory, onOpenResource }: ApmPlaybookProps) => {
-  const [activeStep, setActiveStep] = useState(PLAYBOOK_STEPS[0].id);
+const ApmPlaybook = ({ onSelectCategory, onOpenResource, initialStep }: ApmPlaybookProps) => {
+  const [activeStep, setActiveStep] = useState(PLAYBOOK_STEPS.find((step) => step.id === initialStep)?.id ?? PLAYBOOK_STEPS[0].id);
   const activeIndex = PLAYBOOK_STEPS.findIndex((step) => step.id === activeStep);
 
   const openLink = (link: PlaybookLink) => {

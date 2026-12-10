@@ -3,6 +3,14 @@
  * Used for document.title and meta name="description", og:title, og:description, og:url.
  */
 export const ROUTE_META: Record<string, { title: string; description: string }> = {
+  "/practice-interview": {
+    title: "Practice Interview | PMA Demo Site",
+    description: "Your product management practice interview chat.",
+  },
+  "/profile": {
+    title: "Your Profile | PMA Demo Site",
+    description: "Build your PM career profile and track experience, resume, networking, applications, and interview preparation.",
+  },
   "/": {
     title: "PMA Case Interview (Demo Site)",
     description:
